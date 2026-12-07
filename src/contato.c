@@ -31,36 +31,97 @@ Contato ReceberContato(){ /// A ideia é receber o contato a ser inserido para d
     return NovoContato;
 }
 
-void RemoveContato(Lista *lista) {
-    printf("Função ainda não implementada.\n");
-}
 
-void InsereOrdemAlf(Lista *lista){
+void RemoveContato(Lista *lista){
 
     if(verificaSeVazia(lista)){
+        printf("A lista está vazia!\n");
+        return;
+    }
 
-        No *novoNo = malloc(sizeof(No));
+    char nomeBusca[100];
 
-        if(novoNo == NULL){
-            printf("Erro ao alocar memória!\n");
+    printf("Digite o nome do contato que deseja remover: ");
+    fgets(nomeBusca, sizeof(nomeBusca), stdin);
+    nomeBusca[strcspn(nomeBusca, "\n")] = '\0';
+
+    for(int i = 0; nomeBusca[i] != '\0'; i++){
+        nomeBusca[i] = tolower((unsigned char)nomeBusca[i]);
+    }
+
+    No *aux = lista->primeiro;
+
+    while(aux != NULL){
+
+        if(strcmp(nomeBusca, aux->dados.nome) == 0){
+
+            if(aux->ant != NULL){ // esse if/else serve para tratar o caso onde o contato for o primeiro da lista 
+                aux->ant->prox = aux->prox;
+            }
+            else{
+                lista->primeiro = aux->prox;
+            }
+
+            if(aux->prox != NULL){
+                aux->prox->ant = aux->ant;
+            }
+            else{
+                lista->ultimo = aux->ant;
+            }
+
+            free(aux);
+            lista->tamanho--;
+
+            printf("Contato removido com sucesso!\n");
             return;
         }
 
-        novoNo->dados = ReceberContato();
-        novoNo->prox = NULL;
-        novoNo->ant = NULL;
+        aux = aux->prox;
+    }
 
+    printf("Nenhum contato encontrado com esse nome.\n");
+}
+
+
+void InsereOrdemAlf(Lista *lista) {
+    No *novoNo = malloc(sizeof(No));
+    if (novoNo == NULL) {
+        printf("Erro ao alocar memória!\n");
+        return;
+    }
+
+    novoNo->dados = ReceberContato();
+    novoNo->ant = NULL;
+    novoNo->prox = NULL;
+
+    if (verificaSeVazia(lista)) {
         lista->primeiro = novoNo;
         lista->ultimo = novoNo;
         lista->tamanho++;
-
         return;
-
-    } else {
-
-        Contato C = ReceberContato();
-        organizaLista(lista, C);
     }
+
+    No *aux = lista->primeiro;
+    while (aux != NULL && strcmp(novoNo->dados.nome, aux->dados.nome) > 0) {
+        aux = aux->prox;
+    }
+
+    if (aux == NULL) {
+        novoNo->ant = lista->ultimo;
+        lista->ultimo->prox = novoNo;
+        lista->ultimo = novoNo;
+    } else if (aux == lista->primeiro) {
+        novoNo->prox = lista->primeiro;
+        lista->primeiro->ant = novoNo;
+        lista->primeiro = novoNo;
+    } else {
+        novoNo->prox = aux;
+        novoNo->ant = aux->ant;
+        aux->ant->prox = novoNo;
+        aux->ant = novoNo;
+    }
+
+    lista->tamanho++;
 }
 
 int BuscaContatoPorNome(Lista *lista){

@@ -7,7 +7,7 @@
 void mostrarMenu(Lista *lista) {
     int opcao = 0;
     
-    while (opcao != 4) {
+    while (opcao != 6) {
         
         if (!verificaSeVazia(lista)) {
             
@@ -18,25 +18,34 @@ void mostrarMenu(Lista *lista) {
         } 
         
         printf("\n=== MENU ===\n");
-        printf("1. Inserir\n");
-        printf("2. Remover\n");
-        printf("3. Buscar por nome\n");
-        printf("4. Sair\n");
+        printf("1. Exibir lista\n");
+        printf("2. Exibir tamanho da lista\n");
+        printf("3. Inserir\n");
+        printf("4. Remover\n");
+        printf("5. Buscar por nome\n");
+        printf("6. Sair\n");
         printf("Escolha uma opção: ");
         scanf("%d", &opcao);
         while (getchar() != '\n');
 
         switch (opcao) {
+            
             case 1:
-                InsereOrdemAlf(lista);
+                exibirLista(lista);
                 break;
             case 2:
-                RemoveContato(lista);
+                exibirTamanhoLista(lista);
                 break;
             case 3:
-                BuscaContatoPorNome(lista);
+                InsereOrdemAlf(lista);
                 break;
             case 4:
+                RemoveContato(lista);
+                break;
+            case 5:
+                BuscaContatoPorNome(lista);
+                break;
+            case 6:
                 printf("Saindo do programa\n");
                 break;
             default:

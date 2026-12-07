@@ -19,6 +19,5 @@ Lista *criaLista();
 int verificaSeVazia(Lista *lista);
 void exibirLista(Lista *lista);
 void exibirTamanhoLista(Lista *lista);
-void organizaLista(Lista *lista, Contato C);
 
 #endif
